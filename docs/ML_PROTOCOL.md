@@ -691,3 +691,81 @@ Every listed ETH stale run is before that range.
 | ETH | 2,624 | 173 | 1,894 | 58 |
 | SOL | 1,533 | 42 | 1,533 | 42 |
 | BNB | 2,036 | 51 | 1,894 | 0 |
+
+## Amendment P2-A1 (before any Part 2 run)
+
+Amendment date: 2026-12-01 (UTC). Written before any Part 2 result or model
+run. This amendment supersedes Part 2 items (e), (g), and (h) above only
+where they conflict with the rules below. The reason is look-ahead in the
+retrospective stale rule, insufficient per-chain training data in early
+folds, and the need to index bootstrap blocks by calendar day. All other
+Part 2 rules remain unchanged. Item (i)'s 20-positive informativeness
+threshold is unchanged; item 2 below specifies that it is counted on
+evaluated test rows only.
+
+### 1. Causal stale rule (supersedes item (e))
+
+For a chain, series, and source, the daily value `v(d)` is **STALE** if and
+only if all seven values `v(d-6), v(d-5), ..., v(d)` exist and are exactly
+equal. Thus, a value is marked stale on the seventh and every later day of an
+identical consecutive-day run; the first six days are not marked stale by
+this rule. A stale value counts as missing.
+
+For every series in the chain's fixed Part 2 set, a feature at `t` requires
+both `v(t)` and `v(t-90)` to exist exactly, be greater than zero, and be
+non-stale under this rule. No filling or interpolation is used. Determining
+staleness at `t` uses observations no later than `t`.
+
+### 2. Minimum training rows (supersedes item (g) where it conflicts)
+
+For chain `c` and fold `k`, count Part 2-eligible training rows from the
+existing `train_indices` after the existing purge, restricted to chain `c`
+and to rows eligible under Amendment P2-A1 item 1. The chain-fold is
+**EVALUATED** only if it has at least 365 such rows and at least 10 positive
+labels among them.
+
+In a chain-fold that is not evaluated, exclude that chain's test rows from
+both P and PF scoring; do not fill them. Models are fit separately per chain,
+using only that chain's training rows. If a training fold has a single label
+class, use the same Laplace-smoothed overall-rate fallback as Study 1.
+Informativeness under Part 2 item (i) is counted only on evaluated test rows:
+a chain is informative only if it has at least 20 positive labels among
+those rows.
+
+### 3. Bootstrap date index (supersedes item (h) where it conflicts)
+
+Study 1 forms `test_dates` as the sorted unique dates among its pooled test
+rows and maps each test row to a position in that date tuple. Its
+`moving_block_samples(n_dates, block_length)` helper samples consecutive
+integer positions in this index: each start is drawn uniformly with
+replacement from `0` through `n_dates - block_length`, enough blocks to cover
+`n_dates` are drawn, and the concatenated indices are truncated to
+`n_dates`. Dates with no Study 1 test row are therefore not positions in its
+index. `paired_brier_intervals` converts sampled positions to date
+multiplicities and computes paired per-date errors weighted by those
+multiplicities.
+
+For Part 2, build a separate full calendar-day index for each chain, from
+the first through the last date of that chain's evaluated test rows,
+including days with no evaluated row. Draw blocks of `L` consecutive
+calendar days on that index. A day without an evaluated row contributes
+nothing. For each resample, `d` is the weighted mean per-row Brier
+difference over resampled days, with each row weighted by its date's
+multiplicity. The P and PF errors use the same date multiplicities. This is
+the Part 2 bootstrap index difference; the remaining Part 2 bootstrap
+settings and success criteria are unchanged.
+
+### Informational appendix — descriptive counts, no model used
+
+The prior Part 2 eligible-row counts from Step 1 (BTC 2,618; ETH 2,624;
+SOL 1,533; BNB 2,036) used the withdrawn retrospective whole-run rule and
+are informational only. The table below reports the evaluated-fold counts
+under Amendment P2-A1's causal stale and minimum-training rules. No model was
+fit or scored to produce these counts.
+
+| Chain | Evaluated folds | Evaluated test rows | Evaluated test positives | Evaluated folds with test positives | Informative (`>=20` evaluated test positives) |
+|---|---:|---:|---:|---:|---|
+| BTC | 22 | 1,888 | 38 | 3 | yes |
+| ETH | 22 | 1,894 | 58 | 4 | yes |
+| SOL | 13 | 1,084 | 12 | 1 | no |
+| BNB | 19 | 1,624 | 0 | 0 | no |
