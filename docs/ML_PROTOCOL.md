@@ -769,3 +769,29 @@ fit or scored to produce these counts.
 | ETH | 22 | 1,894 | 58 | 4 | yes |
 | SOL | 13 | 1,084 | 12 | 1 | no |
 | BNB | 19 | 1,624 | 0 | 0 | no |
+
+## Amendment P2-A2 (before any Part 2 run)
+
+Amendment date: 2026-12-01 (UTC). Written before any Part 2 result or model
+run.
+
+1. **Secondary B1 comparison:** B1 is the published Study 1 B1 prediction
+   from the shared Study 1 prediction path (the pooled four-chain fit). For
+   each chain, compute its Brier on exactly the same evaluated test rows used
+   for P and PF. This is descriptive and is not part of the verdict.
+2. **Pooled Brier:** For each chain and each of P and PF, pooled Brier is the
+   mean per-row squared error over all of that chain's evaluated test rows
+   across all evaluated folds. P and PF use identical rows.
+3. **Informative chains:** SOL and BNB are descriptive, not informative under
+   the P2-A1 counts: SOL has 12 evaluated test positives in 1 fold, and BNB
+   has 0. Therefore, a positive verdict can only occur if both BTC and ETH
+   are informative and both succeed.
+4. **Short bootstrap index:** If a chain's calendar-day index has fewer than
+   `L` days, that block length is reported as "not computable"; the chain
+   does not succeed.
+5. **Scaling and probabilities:** Fit `StandardScaler` on the chain's
+   training rows for the fold, separately for P and PF. Preserve unmodified
+   `predict_proba` values for primary Brier, paired Brier differences, and
+   bootstrap calculations. Clip probabilities to `[1e-6, 1-1e-6]` only for
+   log-loss and calibration calculations. Count and report convergence
+   warnings.
