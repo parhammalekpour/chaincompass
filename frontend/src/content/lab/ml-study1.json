@@ -1,0 +1,91 @@
+{
+  "verdict": "NEGATIVE",
+  "tierResults": {
+    "M1": {
+      "tierA": false,
+      "tierB": false
+    },
+    "M2": {
+      "tierA": false,
+      "tierB": null
+    },
+    "M3": {
+      "tierA": false,
+      "tierB": null
+    }
+  },
+  "pooledMetrics": {
+    "B0": {
+      "brier": 0.026683938129719982,
+      "auc": 0.6229867194122634,
+      "ece": 0.08400885503990463
+    },
+    "B1": {
+      "brier": 0.02528829784019505,
+      "auc": 0.6118095056738373,
+      "ece": 0.07099943702708508
+    },
+    "B2": {
+      "brier": 0.029048345927496094,
+      "auc": 0.6011216629605514,
+      "ece": 0.08966651063669265
+    },
+    "B3": {
+      "brier": 0.03269165625041465,
+      "auc": 0.505217227498147,
+      "ece": 0.08109289530935623
+    },
+    "M1": {
+      "brier": 0.04535141161429896,
+      "auc": 0.3928666494670156,
+      "ece": 0.07630709429801927
+    },
+    "M2": {
+      "brier": 0.04211425616420158,
+      "auc": 0.253715841288172,
+      "ece": 0.0747408237699239
+    },
+    "M3": {
+      "brier": 0.07030318724212482,
+      "auc": 0.41900397639552645,
+      "ece": 0.0893165024836916
+    }
+  },
+  "chains": [
+    {
+      "code": "bnb",
+      "positives": 0,
+      "informative": false
+    },
+    {
+      "code": "btc",
+      "positives": 38,
+      "informative": true
+    },
+    {
+      "code": "eth",
+      "positives": 58,
+      "informative": true
+    },
+    {
+      "code": "sol",
+      "positives": 42,
+      "informative": true
+    }
+  ],
+  "testUnion": {
+    "rows": 7216,
+    "positives": 138
+  },
+  "datasetHash": "dc409eef38e6f425cc919bd9c52ad53cf5885bee42ce5a016f32eec64a7c8cbe",
+  "foldCount": 22,
+  "protocolCommitHash": "08da59e507fedddf227f9e80dfd66b34d859ef70",
+  "exploratory": {
+    "trainingHistoryPositiveRate": 0.059092393078681034,
+    "testUnionPositiveRate": 0.019124168514412416,
+    "foldsWithBothClasses": {
+      "count": 6,
+      "total": 22
+    }
+  }
+}

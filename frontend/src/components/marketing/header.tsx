@@ -29,6 +29,9 @@ export function MarketingHeader() {
           <Link className="text-sm text-muted hover:text-foreground" href="/methodology">
             {t("methodology")}
           </Link>
+          <Link className="text-sm text-muted hover:text-foreground" href="/lab">
+            {t("lab")}
+          </Link>
           <span aria-disabled="true" className="inline-flex items-center gap-2 text-sm text-muted">
             {t("learn")}
             <span className="rounded-full border border-border px-2 py-0.5 text-xs">
@@ -58,6 +61,7 @@ export function MarketingHeader() {
               </SheetHeader>
               <nav className="flex flex-col gap-5 px-4" aria-label={t("navLabel")}>
                 <Link href="/methodology">{t("methodology")}</Link>
+                <Link href="/lab">{t("lab")}</Link>
                 <span className="inline-flex items-center gap-2 text-muted">
                   {t("learn")}
                   <span className="rounded-full border border-border px-2 py-0.5 text-xs">

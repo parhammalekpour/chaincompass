@@ -50,6 +50,9 @@ export function SiteFooter({ variant = "full" }: SiteFooterProps) {
           <Link className="text-muted hover:text-foreground" href="/methodology">
             {t("methodology")}
           </Link>
+          <Link className="text-muted hover:text-foreground" href="/lab">
+            {t("lab")}
+          </Link>
           <Link className="text-muted hover:text-foreground" href="/legal">
             {t("legal")}
           </Link>

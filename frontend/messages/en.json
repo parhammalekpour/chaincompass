@@ -22,6 +22,7 @@
   "marketing": {
     "navLabel": "Main navigation",
     "methodology": "Methodology",
+    "lab": "Lab",
     "learn": "Learn",
     "soon": "Soon",
     "login": "Log in",
@@ -34,6 +35,7 @@
   },
   "siteFooter": {
     "methodology": "Methodology",
+    "lab": "Lab",
     "legal": "Legal",
     "learn": "Learn",
     "sources": "Data sources",
@@ -856,6 +858,68 @@
     "sourceRequired": "Choose a data source.",
     "unknown": "Public data could not be loaded."
   },
+  "labPage": {
+    "title": "Lab",
+    "summary": "A small, pre-registered machine-learning study. Result: NEGATIVE. No model is used on this site.",
+    "verdictDescription": "This is the published outcome of the historical study.",
+    "notAvailable": "Not available",
+    "sections": {
+      "questionTitle": "The question",
+      "question": "Can simple models estimate, better than a base-rate guess, the probability that the next 30 days are unusually volatile (above the historical 80th percentile)?",
+      "studyDesign": "A positive label means the following 30-day realized volatility exceeded its expanding historical 80th percentile. The study covers {chainCount} chains (BTC, ETH, SOL, and BNB) with walk-forward evaluation over {foldCount} folds. It was pre-registered and run once.",
+      "methods": "The models were logistic regression, gradient boosting, and a small neural network; they were compared with four simple baselines.",
+      "resultsTitle": "Results",
+      "resultsCaption": "Pooled scores on the test union: {rows} rows and {positives} positive labels.",
+      "seriesHeading": "Series",
+      "brierHeading": "Brier (lower is better)",
+      "aucHeading": "AUC",
+      "eceHeading": "ECE",
+      "lowestBrier": "lowest Brier",
+      "tierTitle": "Pre-set tier results",
+      "modelHeading": "Model",
+      "tierAHeading": "Tier A",
+      "tierBHeading": "Tier B",
+      "met": "Met",
+      "notMet": "Not met",
+      "notApplicable": "Not applicable",
+      "resultsSummary": "The simplest comparators scored better than all three models; no model met the pre-set criteria.",
+      "meaningTitle": "What this means",
+      "meaning": "No model is shown on this site. The Health Score and scenarios remain rule-based and statistical, not machine learning.",
+      "limitsTitle": "Limits you should know",
+      "clustered": "Test positives are few and clustered: {positives} across about {episodeMin}-{episodeMax} independent 30-day episodes, not independent days.",
+      "bnb": "BNB had no positive test labels, so its results are descriptive only.",
+      "direction": "These results concern volatility risk only, not price direction.",
+      "choices": "Different choices could produce different results.",
+      "notesTitle": "Exploratory notes (written after the results; not part of the verdict)",
+      "notes": "The training-history positive rate was {trainingRate}, compared with {testRate} in the test union. Only {bothClassCount} of {foldCount} folds had both label classes in the test set. Possible explanations are untested hypotheses.",
+      "diagnosticsLink": "Read the exploratory diagnostics",
+      "nextTitle": "What is next (planned, not done)",
+      "next": "Part 2 asks whether fundamental metrics add information about volatility risk beyond price features. It has pre-registered criteria and may also produce a negative result.",
+      "linksTitle": "Study records",
+      "protocolLink": "Pre-registered protocol",
+      "resultsLink": "Study 1 results",
+      "dataLink": "Study 1 data",
+      "datasetHash": "Dataset hash",
+      "protocolCommit": "Protocol commit",
+      "informative": "Informative",
+      "descriptive": "Descriptive only",
+      "chainsHeading": "Test-set chain status",
+      "chainHeading": "Chain",
+      "positiveHeading": "Test positives",
+      "statusHeading": "Status",
+      "chains": {
+        "btc": "BTC",
+        "eth": "ETH",
+        "sol": "SOL",
+        "bnb": "BNB"
+      },
+      "models": {
+        "M1": "M1 — Logistic regression",
+        "M2": "M2 — Gradient boosting",
+        "M3": "M3 — Small neural network"
+      }
+    }
+  },
   "metadata": {
     "brand": "ChainCompass",
     "siteTitle": "On-chain intelligence for long-term investors",
@@ -891,6 +955,14 @@
     "methodology": {
       "title": "Our methodology",
       "description": "Learn how ChainCompass sources and explains on-chain indicators."
+    },
+    "lab": {
+      "title": "Research Lab",
+      "description": "A pre-registered historical volatility-risk study and its limitations."
+    },
+    "lab": {
+      "title": "Research Lab",
+      "description": "A pre-registered historical volatility-risk study and its limitations."
     },
     "learn": {
       "title": "Learn about on-chain data",
