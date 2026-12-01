@@ -547,3 +547,147 @@ number. The following output list is fixed before D1 is run:
 5. Positive rate over the whole training history versus the test union. The
    training history is the set union of all fold training indices, with each
    eligible row counted once; the test set is the union of all test indices.
+
+## Part 2 — fundamental metrics (pre-registered, written before any Part 2 result or model run)
+
+Registration date: 2026-12-01 (UTC). This section supersedes the earlier
+planning text in section 16. No Part 2 model run or Part 2 performance result
+has been seen.
+
+### Question and scope
+
+Do fundamental metrics add information about the 30-day volatility-risk label
+`y` beyond price-based features? This study makes no claim about trading
+decisions or price direction.
+
+### Fixed protocol
+
+- **Label and dates:** Use the same `y`, `DATA_CUTOFF = 2026-11-19`, and the
+  same 22 walk-forward fold boundaries as Study 1. Apply the same 30-day label
+  maturity and purge: a training origin must satisfy
+  `t + 30 days < test_start` (equivalently, `t <= test_start - 31 days`).
+  Rows without the required values are excluded from both P and PF; never
+  forward-fill, interpolate, or impute.
+- **Scaling and probability handling:** Use Study 1's `StandardScaler` in
+  the model pipeline, fit on training rows only. Preserve unmodified
+  `predict_proba` values for the primary Brier calculation. As in Study 1,
+  clip probabilities to `[1e-6, 1 - 1e-6]` only for log loss and calibration
+  calculations; neither is a Part 2 primary metric.
+- **Feature sets:** P is the 16 Study 1 features. PF is P plus exactly one
+  feature for each series in the fixed chain set below:
+  `ln(v(t) / v(t-90))`. It is defined only when both exact-calendar-day
+  observations exist, both values are positive, and neither value is stale
+  under the rule below. No other transform, rank, lag, or feature is added.
+- **Fixed chain sets:**
+
+  | Chain | PF fundamental series | Scope |
+  |---|---|---|
+  | BTC | `active_addresses`, `tx_count`, `hashrate` | Evaluated |
+  | ETH | `active_addresses`, `tx_count`, `tvl_usd`, `stablecoin_supply_usd` | Evaluated |
+  | SOL | `tvl_usd`, `stablecoin_supply_usd` | Evaluated |
+  | BNB | `tvl_usd`, `stablecoin_supply_usd` | Descriptive only; 0 Part 2 test-union positives |
+
+- **Excluded series:** `dex_volume_usd` is excluded because its unit is not
+  declared in the raw response and its BTC history is implausible.
+  `protocol_fees_usd` is excluded because it represents protocol fees, not
+  network fees, its unit is not declared, BTC has gaps, and it has extreme
+  swings. `fees_usd` is a derived series. `market_cap_usd` is price-based and
+  SOL/BNB each have only 2 stored days. `price_close_usd` and `volume_usd`
+  are already represented in P. Adding any excluded series requires a
+  separately versioned protocol written before any run.
+- **Stale-value rule:** For each chain/series/source, a value that belongs to
+  a run of at least 7 identical values on consecutive calendar days is
+  treated as missing. A gap or a different value ends a run. Apply the rule
+  independently to every series in the chain's fixed set, and to both `t`
+  and `t-90`; stale values are not filled. Run membership is identified from
+  stored observations, not labels. Because full-run membership can require
+  observations after a day, this is a retrospective eligibility mask; the
+  raw feature formula remains limited to observations dated `t` or earlier.
+- **Model:** M1 only, with Study 1 settings: L2 logistic regression,
+  `C=1.0`, `max_iter=1000`, `random_state=12345`, and the same scaler
+  pipeline. Within each fold, fit separate P and PF pipelines using only
+  that chain's training rows, on identical P/PF rows. Refit for each fold.
+  This is one chain-specific P/PF comparison per chain and fold, not Study
+  1's pooled four-chain fit. If a training fold has only one label class,
+  use the Study 1 Laplace-smoothed constant-probability fallback; do not tune.
+- **Primary metric and uncertainty:** On each chain's test-union rows,
+  calculate pooled Brier for P and PF and
+  `d = Brier(PF) - Brier(P)`. Use the moving-block bootstrap synchronized
+  over dates, with `L=30` and `L=60`, 2,000 resamples, and seed `12345`.
+  For each chain, index every calendar day from its first through last
+  test-union date, including days with no retained rows; map test rows to
+  those dates and apply the same sampled date multiplicities to paired P/PF
+  errors. Use the Bonferroni level `1 - 0.05/4` for each chain; BNB remains
+  in the divisor although it is descriptive only.
+- **Per-chain success:** A chain succeeds only if the bootstrap upper bound
+  for `d` is below zero under both block lengths and
+  `(Brier(P) - Brier(PF)) / Brier(P) >= 0.02`. A chain is informative only
+  with at least 20 positive labels among its Part 2 test rows.
+- **Verdict:** Report **FUNDAMENTALS ADD INFORMATION** only when at least 2
+  informative chains succeed. If fewer than 2 chains are informative,
+  report **NOT INFORMATIVE**. Otherwise report **NEGATIVE**.
+- **Secondary description:** Report, separately from the verdict, whether
+  PF's Brier is below B1's Brier for each chain. B1 is the persistence
+  baseline computed with the Study 1 code, evaluated on the same Part 2
+  chain test rows. The phrase “useful for risk awareness” is permitted only
+  if the verdict is positive and PF beats B1 on those same chains.
+- **Pre-run checks:** Before fitting on the registered labels, run the PF
+  label-permutation check using the A1 procedure: shuffle labels over the
+  pooled Part 2 eligible-row union, keep the folds fixed, fit the per-chain
+  PF models, and calculate pooled test AUC for each of 20 permutations with
+  seeds `12345` through `12364`; the mean AUC must be in `[0.45, 0.55]`.
+  Check that every raw feature value at `t` uses observations dated no later
+  than `t`; this check does not make the retrospective stale-mask eligibility
+  point-in-time. Require the Study 1 dataset SHA-256 to equal
+  `dc409eef38e6f425cc919bd9c52ad53cf5885bee42ce5a016f32eec64a7c8cbe`;
+  stop on a mismatch.
+- **Run once and report:** Run Part 2 once. Publish the result unedited.
+  Amendments are allowed only before any Part 2 result is seen. Planned
+  artifacts are `docs/ML_RESULTS_PART2.md`,
+  `docs/research/ml_part2_results.json`, and the later CLI command
+  `python -m app.ml part2`. This documentation-only change does not implement
+  that command or run Part 2.
+
+### Limitations fixed before the run
+
+Stored values are the latest vintage from each source; DefiLlama and Coin
+Metrics may revise history, so these are not point-in-time vintages. The
+test-union positives span only a few independent volatility episodes: BTC 3,
+ETH 4, and SOL 3 test folds with positives. P may itself be a weak model:
+Study 1 M1 was worse than the base rate, so P-versus-PF compares two weak
+models. A “no evidence” result is expected and acceptable and will be
+reported as such. The stale rule retrospectively removes a full repeated-value
+run once its full extent is known; identifying a run may use observations
+dated after an earlier affected row. This limitation applies to row
+eligibility even though the raw log-change feature uses only `t` and `t-90`.
+
+### Informational appendix — descriptive, no labels used
+
+Stale runs and zero ranges below were identified from observation values and
+dates only. The requested `y=1` values are aggregate counts for the eligible
+and test rows; labels were not used to identify runs or define the stale mask.
+The ETH Study 1 eligible date range is `2019-08-15` through `2026-10-20`.
+Every listed ETH stale run is before that range.
+
+| Chain | Series | Source | Run start | Run end | Days | Value | Relative to ETH eligible range |
+|---|---|---|---|---|---:|---:|---|
+| ETH | `tvl_usd` | `defillama` | 2017-09-27 | 2018-02-11 | 138 | `0E-12` | Before |
+| ETH | `tvl_usd` | `defillama` | 2018-03-15 | 2018-03-28 | 14 | `10883302.000000000000` | Before |
+| ETH | `tvl_usd` | `defillama` | 2018-04-07 | 2018-04-13 | 7 | `11513795.000000000000` | Before |
+| ETH | `stablecoin_supply_usd` | `defillama` | 2017-11-29 | 2018-01-10 | 43 | `110105.000000000000` | Before |
+| ETH | `stablecoin_supply_usd` | `defillama` | 2018-01-11 | 2018-01-28 | 18 | `30146817.000000000000` | Before |
+| ETH | `stablecoin_supply_usd` | `defillama` | 2018-01-29 | 2018-06-09 | 132 | `60183528.000000000000` | Before |
+| ETH | `stablecoin_supply_usd` | `defillama` | 2018-06-10 | 2018-07-28 | 49 | `60183060.000000000000` | Before |
+| ETH | `stablecoin_supply_usd` | `defillama` | 2018-07-31 | 2018-09-05 | 37 | `15127992.000000000000` | Before |
+
+| ETH series | Zero-value date range |
+|---|---|
+| `tvl_usd` | 2017-09-27 through 2018-02-11 (138 days) |
+| `stablecoin_supply_usd` | None |
+
+| Chain | Part 2 eligible rows | `y=1` | Test-union rows | Test-union `y=1` |
+|---|---:|---:|---:|---:|
+| BTC | 2,618 | 164 | 1,888 | 38 |
+| ETH | 2,624 | 173 | 1,894 | 58 |
+| SOL | 1,533 | 42 | 1,533 | 42 |
+| BNB | 2,036 | 51 | 1,894 | 0 |
