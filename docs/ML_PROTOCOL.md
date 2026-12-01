@@ -517,3 +517,31 @@ unchanged, except for the explicit smoothing rule in item 5.
     commit hash, and A1/A2/A3 commit hashes if known. Any later run requires
     a dated amendment with its reason written first; preserve the original
     result unchanged.
+
+## Post-hoc diagnostics D1 (dated 2026-12-01, written AFTER Study 1 results were seen)
+
+Purpose: describe fold-level historical probability behavior after the
+published Study 1 result. The following hypotheses are **UNVERIFIED**:
+
+- **H-a:** pooled-across-folds AUC may mix fold-specific probability levels;
+  folds with higher mean predicted probability may contain no positives.
+- **H-b:** the training positive rate may be much higher than the test
+  positive rate, indicating distribution shift.
+
+D1 is exploratory and descriptive, not a model evaluation. It cannot change
+the Study 1 verdict, any criterion, protocol rule, or published Study 1
+number. The following output list is fixed before D1 is run:
+
+1. Per fold: test rows, test positives, test positive rate, training rows,
+   training positive rate, and mean predicted probability for B0, B1, B3,
+   M1, and M2.
+2. Per fold, within-fold AUC for B1, B3, M1, and M2 when both label classes
+   are present. For each series, report the number of folds with a defined
+   AUC, the mean and median of those AUCs, and the fraction below 0.5.
+   These summaries are descriptive and may have small samples.
+3. Pooled AUC after replacing each prediction by its within-fold rank
+   percentile, for B1, B3, M1, and M2, as a diagnostic of H-a.
+4. Mean predicted probability and realized positive rate for the first and
+   second chronological halves, and each calendar year, for B0, B1, M1,
+   and M2.
+5. Positive rate over the whole training history versus the test union.
