@@ -5,8 +5,11 @@ import asyncio
 import json
 import subprocess
 from collections import defaultdict
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
+from decimal import Decimal
 from pathlib import Path
+
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.db.session import SessionFactory, engine
 from app.ml.dataset import (
@@ -30,6 +33,19 @@ from app.ml.leakage import (
     passed_permutation_check,
     run_leakage_checks,
 )
+from app.ml.part2 import (
+    EXPECTED_DATASET_HASH,
+    PERMUTATION_SEEDS,
+    build_fold_plans,
+    build_part2_features,
+    ensure_part2_outputs_absent,
+    git_worktree_is_clean,
+    load_part2_observations,
+    render_part2_markdown,
+    run_part2_analysis,
+    run_permutation_check,
+    synthetic_leaky_canary_auc,
+)
 from app.ml.study import (
     evaluate_study1,
     predict_study1_folds,
@@ -37,9 +53,6 @@ from app.ml.study import (
 )
 from app.ml.vol_state import load_vol_state_lookup
 
-EXPECTED_DATASET_HASH = (
-    "dc409eef38e6f425cc919bd9c52ad53cf5885bee42ce5a016f32eec64a7c8cbe"
-)
 AMENDMENT_HASHES = {
     "a1_commit_hash": "fc5cb5cba62c6b7e2eef7ff1bcec1ea0c8267a8f",
     "a2_commit_hash": "dbce7faaa8c97c5d258d6f89f30369d648f634a5",
@@ -420,6 +433,160 @@ async def _run_diagnostics1() -> int:
     return 0
 
 
+async def _load_part2_series() -> dict[tuple[str, str], dict[date, Decimal]]:
+    try:
+        async with SessionFactory() as session:
+            series = await load_part2_observations(session)
+    finally:
+        await engine.dispose()
+    return series
+
+
+async def _run_part2_check() -> int:
+    repository_root = Path(__file__).resolve().parents[3]
+    if not git_worktree_is_clean(repository_root):
+        print("part2-check=STOP (dirty worktree)")
+        return 1
+
+    try:
+        dataset = await _load_dataset()
+        print(f"dataset_sha256={dataset.sha256}")
+        if dataset.sha256 != EXPECTED_DATASET_HASH:
+            print(f"expected_dataset_sha256={EXPECTED_DATASET_HASH}")
+            print("part2-check=STOP (dataset hash mismatch)")
+            return 1
+        series = await _load_part2_series()
+    except SQLAlchemyError as error:
+        print(f"part2-check=STOP (database query failed: {type(error).__name__})")
+        return 1
+
+    folds = make_folds(dataset.rows)
+    features_by_index = build_part2_features(dataset, series)
+    plans = build_fold_plans(dataset, folds, features_by_index)
+    permutation_results = run_permutation_check(dataset, plans, features_by_index)
+    for chain, aucs in permutation_results.aucs_by_chain.items():
+        for seed, auc in zip(PERMUTATION_SEEDS, aucs, strict=True):
+            print(f"permuted_label_auc chain={chain} seed={seed} auc={auc:.6f}")
+        criterion = permutation_results.passed_by_chain[chain]
+        result = "REPORTED" if criterion is None else "PASS" if criterion else "FAIL"
+        print(
+            f"permuted_label_auc_mean chain={chain} "
+            f"mean={permutation_results.means_by_chain[chain]:.6f} "
+            f"result={result}"
+        )
+
+    canary_auc = synthetic_leaky_canary_auc()
+    canary_passed = canary_auc >= 0.99
+    print(
+        f"synthetic_leaky_canary_auc={canary_auc:.6f} "
+        f"result={'PASS' if canary_passed else 'FAIL'}"
+    )
+    checks_passed = (
+        all(
+            result is not False
+            for result in permutation_results.passed_by_chain.values()
+        )
+        and canary_passed
+    )
+    print(f"part2-check={'PASS' if checks_passed else 'FAIL'}")
+    return 0 if checks_passed else 1
+
+
+async def _run_part2() -> int:
+    repository_root = Path(__file__).resolve().parents[3]
+    if not git_worktree_is_clean(repository_root):
+        print("part2=STOP (dirty worktree)")
+        return 1
+
+    markdown_path = repository_root / "docs" / "ML_RESULTS_PART2.md"
+    json_path = repository_root / "docs" / "research" / "ml_part2_results.json"
+    try:
+        ensure_part2_outputs_absent(markdown_path, json_path)
+    except FileExistsError as error:
+        print(f"part2=STOP ({error})")
+        return 1
+
+    study1_results_path = (
+        repository_root / "docs" / "research" / "ml_study1_results.json"
+    )
+    if not study1_results_path.is_file():
+        print("part2=STOP (published Study 1 results missing)")
+        return 1
+
+    try:
+        dataset = await _load_dataset()
+        print(f"dataset_sha256={dataset.sha256}")
+        if dataset.sha256 != EXPECTED_DATASET_HASH:
+            print(f"expected_dataset_sha256={EXPECTED_DATASET_HASH}")
+            print("part2=STOP (dataset hash mismatch)")
+            return 1
+        async with SessionFactory() as session:
+            series = await load_part2_observations(session)
+            vol_states = await load_vol_state_lookup(session, dataset.rows)
+        await engine.dispose()
+    except SQLAlchemyError as error:
+        print(f"part2=STOP (database query failed: {type(error).__name__})")
+        return 1
+
+    folds = make_folds(dataset.rows)
+    study1_predictions = predict_study1_folds(dataset, folds, vol_states)
+    published_results = json.loads(study1_results_path.read_text(encoding="utf-8"))
+    comparisons = reproduce_pooled_briers(
+        dataset,
+        folds,
+        study1_predictions.probabilities,
+        published_results["metrics"]["pooled"],
+    )
+    failed_reproductions = [
+        name for name in ("B1", "M1") if not bool(comparisons[name]["passed"])
+    ]
+    if failed_reproductions:
+        for name in failed_reproductions:
+            comparison = comparisons[name]
+            print(
+                f"study1_brier_reproduction {name} "
+                f"published={float(comparison['published']):.15f} "
+                f"recomputed={float(comparison['recomputed']):.15f} "
+                "result=FAIL"
+            )
+        print("part2=STOP (Study 1 pooled Brier reproduction failed)")
+        return 1
+
+    features_by_index = build_part2_features(dataset, series)
+    results = run_part2_analysis(
+        dataset,
+        folds,
+        features_by_index,
+        study1_predictions.probabilities["B1"],
+    )
+    commit_result = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=repository_root,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    results["metadata"] = {
+        "code_commit_hash": commit_result.stdout.strip(),
+        "dataset_sha256": dataset.sha256,
+        "generated_at_utc": datetime.now(UTC).isoformat(),
+    }
+    markdown_output = render_part2_markdown(results)
+    json_output = json.dumps(
+        results,
+        ensure_ascii=False,
+        indent=2,
+        allow_nan=False,
+    )
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    markdown_path.write_text(markdown_output, encoding="utf-8")
+    json_path.write_text(json_output + "\n", encoding="utf-8")
+    print(f"part2_verdict={results['verdict']}")
+    print(f"part2_markdown={markdown_path}")
+    print(f"part2_json={json_path}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="python -m app.ml")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -428,6 +595,8 @@ def main() -> int:
     subparsers.add_parser("label-audit")
     subparsers.add_parser("study1")
     subparsers.add_parser("diagnostics1")
+    subparsers.add_parser("part2-check")
+    subparsers.add_parser("part2")
     args = parser.parse_args()
     if args.command == "build-dataset":
         return asyncio.run(_run_build_dataset())
@@ -439,6 +608,10 @@ def main() -> int:
         return asyncio.run(_run_study1())
     if args.command == "diagnostics1":
         return asyncio.run(_run_diagnostics1())
+    if args.command == "part2-check":
+        return asyncio.run(_run_part2_check())
+    if args.command == "part2":
+        return asyncio.run(_run_part2())
     raise ValueError(f"unknown command: {args.command}")
 
 
