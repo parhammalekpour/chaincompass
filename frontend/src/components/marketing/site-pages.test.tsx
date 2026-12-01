@@ -1,12 +1,13 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import en from "../../../messages/en.json";
 import fa from "../../../messages/fa.json";
+import { MarketingHeader } from "./header";
 import { LegalPage } from "./legal-page";
 import { MethodologyPage } from "./methodology-page";
 import { SiteFooter } from "@/components/site-footer";
@@ -233,8 +234,21 @@ describe("public methodology and legal pages", () => {
         "href",
         "/legal",
       );
+      expect(screen.getByRole("link", { name: en.siteFooter.lab })).toHaveAttribute(
+        "href",
+        "/lab",
+      );
     },
   );
+
+  it("links to the Lab from desktop and mobile public navigation", () => {
+    renderLocalized("en", <MarketingHeader />);
+
+    fireEvent.click(
+      screen.getByRole("button", { name: en.marketing.openMenu }),
+    );
+    expect(document.querySelectorAll('a[href="/lab"]')).toHaveLength(2);
+  });
 
   it("includes each localized methodology and legal route once in the sitemap", () => {
     const urls = sitemap().map(({ url }) => new URL(url).pathname);
@@ -242,6 +256,8 @@ describe("public methodology and legal pages", () => {
     for (const path of [
       "/en/methodology",
       "/fa/methodology",
+      "/en/lab",
+      "/fa/lab",
       "/en/legal",
       "/fa/legal",
     ]) {
