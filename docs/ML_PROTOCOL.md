@@ -544,4 +544,6 @@ number. The following output list is fixed before D1 is run:
 4. Mean predicted probability and realized positive rate for the first and
    second chronological halves, and each calendar year, for B0, B1, M1,
    and M2.
-5. Positive rate over the whole training history versus the test union.
+5. Positive rate over the whole training history versus the test union. The
+   training history is the set union of all fold training indices, with each
+   eligible row counted once; the test set is the union of all test indices.
