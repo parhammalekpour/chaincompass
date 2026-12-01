@@ -19,13 +19,22 @@ from app.ml.dataset import (
     make_folds,
     positive_counts,
 )
+from app.ml.diagnostics import (
+    build_diagnostics,
+    render_diagnostics_markdown,
+    reproduce_pooled_briers,
+)
 from app.ml.label_audit import reference_labels
 from app.ml.leakage import (
     passed_canary_check,
     passed_permutation_check,
     run_leakage_checks,
 )
-from app.ml.study import evaluate_study1, render_results_markdown
+from app.ml.study import (
+    evaluate_study1,
+    predict_study1_folds,
+    render_results_markdown,
+)
 from app.ml.vol_state import load_vol_state_lookup
 
 EXPECTED_DATASET_HASH = (
@@ -302,6 +311,115 @@ async def _run_study1() -> int:
     return 0
 
 
+async def _run_diagnostics1() -> int:
+    repository_root = Path(__file__).resolve().parents[3]
+    status_result = subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=normal"],
+        cwd=repository_root,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    worktree_status = status_result.stdout.strip()
+    print(f"worktree_status={'dirty' if worktree_status else 'clean'}")
+    if worktree_status:
+        print("diagnostics1=STOP (dirty worktree)")
+        return 1
+
+    commit_result = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=repository_root,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    code_commit_hash = commit_result.stdout.strip()
+    study_results_path = (
+        repository_root / "docs" / "research" / "ml_study1_results.json"
+    )
+    diagnostics_path = repository_root / "docs" / "research" / "ml_diagnostics1.json"
+    markdown_path = repository_root / "docs" / "ML_DIAGNOSTICS.md"
+    if not study_results_path.is_file():
+        print(
+            "diagnostics1=STOP (published Study 1 results missing: "
+            f"{study_results_path})"
+        )
+        return 1
+    if diagnostics_path.exists() or markdown_path.exists():
+        print("diagnostics1=STOP (diagnostic output exists; refusing to overwrite)")
+        return 1
+
+    async with SessionFactory() as session:
+        chain_inputs = await load_chain_inputs(session)
+        dataset = build_dataset(chain_inputs, DATA_CUTOFF)
+        folds = make_folds(dataset.rows)
+        vol_states = await load_vol_state_lookup(session, dataset.rows)
+    await engine.dispose()
+
+    print(f"code_commit_hash={code_commit_hash}")
+    print(f"dataset_hash={dataset.sha256}")
+    print(f"expected_dataset_hash={EXPECTED_DATASET_HASH}")
+    if dataset.sha256 != EXPECTED_DATASET_HASH:
+        print("diagnostics1=STOP (dataset hash mismatch)")
+        return 1
+
+    published_results = json.loads(study_results_path.read_text(encoding="utf-8"))
+    published_verdict = published_results["verdict"]["label"]
+    if published_verdict != "NEGATIVE":
+        print(
+            "diagnostics1=STOP (published verdict is not NEGATIVE: "
+            f"{published_verdict})"
+        )
+        return 1
+    fold_predictions = predict_study1_folds(dataset, folds, vol_states)
+    comparisons = reproduce_pooled_briers(
+        dataset,
+        folds,
+        fold_predictions.probabilities,
+        published_results["metrics"]["pooled"],
+    )
+    for name, result in comparisons.items():
+        print(
+            f"brier_reproduction {name} "
+            f"published={result['published']:.15f} "
+            f"recomputed={result['recomputed']:.15f} "
+            f"absolute_difference={result['absolute_difference']:.3e} "
+            f"result={'PASS' if result['passed'] else 'FAIL'}"
+        )
+    if not all(bool(result["passed"]) for result in comparisons.values()):
+        print("diagnostics1=STOP (published pooled Brier reproduction failed)")
+        return 1
+    print("brier_reproduction=PASS")
+
+    diagnostics = build_diagnostics(
+        dataset,
+        folds,
+        fold_predictions.probabilities,
+    )
+    diagnostics["metadata"] = {
+        "code_commit_hash": code_commit_hash,
+        "dataset_hash": dataset.sha256,
+        "published_study1_code_commit_hash": published_results["metadata"][
+            "code_commit_hash"
+        ],
+        "published_verdict": published_verdict,
+        "diagnostics_date_utc": datetime.now(UTC).date().isoformat(),
+    }
+    diagnostics["brier_reproduction"] = comparisons
+    markdown_output = render_diagnostics_markdown(diagnostics)
+    json_output = json.dumps(
+        diagnostics,
+        ensure_ascii=False,
+        indent=2,
+        allow_nan=False,
+    )
+    diagnostics_path.parent.mkdir(parents=True, exist_ok=True)
+    diagnostics_path.write_text(json_output + "\n", encoding="utf-8")
+    markdown_path.write_text(markdown_output, encoding="utf-8")
+    print(markdown_output)
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="python -m app.ml")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -309,6 +427,7 @@ def main() -> int:
     subparsers.add_parser("leakage-check")
     subparsers.add_parser("label-audit")
     subparsers.add_parser("study1")
+    subparsers.add_parser("diagnostics1")
     args = parser.parse_args()
     if args.command == "build-dataset":
         return asyncio.run(_run_build_dataset())
@@ -318,6 +437,8 @@ def main() -> int:
         return asyncio.run(_run_label_audit())
     if args.command == "study1":
         return asyncio.run(_run_study1())
+    if args.command == "diagnostics1":
+        return asyncio.run(_run_diagnostics1())
     raise ValueError(f"unknown command: {args.command}")
 
 

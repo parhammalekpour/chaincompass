@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from datetime import timedelta
 from typing import Any
 
@@ -73,6 +74,103 @@ def _interval_dict(interval: BootstrapInterval) -> dict[str, float | int]:
     }
 
 
+@dataclass(frozen=True)
+class FoldPredictions:
+    probabilities: Mapping[str, FloatArray]
+    convergence_warnings: Mapping[str, int]
+    single_class_folds: Mapping[str, tuple[int, ...]]
+    diagnostics: tuple[dict[str, Any], ...]
+
+
+def predict_study1_folds(
+    dataset: Dataset,
+    folds: Sequence[Fold],
+    vol_states: VolStateLookup,
+) -> FoldPredictions:
+    rows = dataset.rows
+    if not rows or not folds:
+        raise ValueError("Study 1 requires dataset rows and walk-forward folds")
+
+    probabilities = {
+        name: np.full(len(rows), np.nan, dtype=np.float64)
+        for name in MODEL_AND_BASELINE_NAMES
+    }
+    convergence_warnings = {name: 0 for name in MODEL_NAMES}
+    single_class_folds: dict[str, list[int]] = {name: [] for name in MODEL_NAMES}
+    fold_diagnostics: list[dict[str, Any]] = []
+
+    for fold in folds:
+        train_rows = [rows[index] for index in fold.train_indices]
+        fold_test_rows = [rows[index] for index in fold.test_indices]
+        if not train_rows or not fold_test_rows:
+            raise ValueError(f"fold {fold.index} has an empty train or test set")
+        train_states = [
+            vol_states.by_row.get((row.chain, row.obs_date), "missing")
+            for row in train_rows
+        ]
+        test_states = [
+            vol_states.by_row.get((row.chain, row.obs_date), "missing")
+            for row in fold_test_rows
+        ]
+        baseline_probabilities = predict_baselines(
+            train_rows,
+            fold_test_rows,
+            train_states,
+            test_states,
+        )
+        fold_test_indices = np.asarray(fold.test_indices, dtype=np.intp)
+        for name, prediction_values in baseline_probabilities.items():
+            probabilities[name][fold_test_indices] = prediction_values
+
+        train_features = np.asarray(
+            [row.features for row in train_rows],
+            dtype=np.float64,
+        )
+        test_features = np.asarray(
+            [row.features for row in fold_test_rows],
+            dtype=np.float64,
+        )
+        train_labels = np.asarray([row.y for row in train_rows], dtype=np.int8)
+        train_positive_count = int(np.sum(train_labels))
+        single_class = np.unique(train_labels).size == 1
+        for model_name in MODEL_NAMES:
+            prediction = fit_predict_fold(
+                model_name,
+                train_features,
+                train_labels,
+                test_features,
+            )
+            probabilities[model_name][fold_test_indices] = prediction.probabilities
+            convergence_warnings[model_name] += prediction.convergence_warnings
+            if prediction.used_single_class_fallback:
+                single_class_folds[model_name].append(fold.index)
+
+        fold_diagnostics.append(
+            {
+                "fold": fold.index,
+                "test_start": fold.test_start.isoformat(),
+                "test_end_exclusive": fold.test_end_exclusive.isoformat(),
+                "training_rows": len(train_rows),
+                "training_positives": train_positive_count,
+                "test_rows": len(fold_test_rows),
+                "test_positives": sum(row.y for row in fold_test_rows),
+                "single_class_training": single_class,
+                "single_class_fallback_models": [
+                    name for name in MODEL_NAMES if single_class
+                ],
+            }
+        )
+
+    return FoldPredictions(
+        probabilities=probabilities,
+        convergence_warnings=convergence_warnings,
+        single_class_folds={
+            name: tuple(indices) for name, indices in single_class_folds.items()
+        },
+        diagnostics=tuple(fold_diagnostics),
+    )
+
+
 def evaluate_study1(
     dataset: Dataset,
     folds: Sequence[Fold],
@@ -103,75 +201,8 @@ def evaluate_study1(
         chain_counts,
     )
 
-    all_probabilities = {
-        name: np.full(len(rows), np.nan, dtype=np.float64)
-        for name in MODEL_AND_BASELINE_NAMES
-    }
-    convergence_warnings = {name: 0 for name in MODEL_NAMES}
-    single_class_folds: dict[str, list[int]] = {name: [] for name in MODEL_NAMES}
-    fold_diagnostics: list[dict[str, Any]] = []
-
-    for fold in folds:
-        train_rows = [rows[index] for index in fold.train_indices]
-        fold_test_rows = [rows[index] for index in fold.test_indices]
-        if not train_rows or not fold_test_rows:
-            raise ValueError(f"fold {fold.index} has an empty train or test set")
-        train_states = [
-            vol_states.by_row.get((row.chain, row.obs_date), "missing")
-            for row in train_rows
-        ]
-        test_states = [
-            vol_states.by_row.get((row.chain, row.obs_date), "missing")
-            for row in fold_test_rows
-        ]
-        baseline_probabilities = predict_baselines(
-            train_rows,
-            fold_test_rows,
-            train_states,
-            test_states,
-        )
-        fold_test_indices = np.asarray(fold.test_indices, dtype=np.intp)
-        for name, probabilities in baseline_probabilities.items():
-            all_probabilities[name][fold_test_indices] = probabilities
-
-        train_features = np.asarray(
-            [row.features for row in train_rows],
-            dtype=np.float64,
-        )
-        test_features = np.asarray(
-            [row.features for row in fold_test_rows],
-            dtype=np.float64,
-        )
-        train_labels = np.asarray([row.y for row in train_rows], dtype=np.int8)
-        train_positive_count = int(np.sum(train_labels))
-        single_class = np.unique(train_labels).size == 1
-        for model_name in MODEL_NAMES:
-            prediction = fit_predict_fold(
-                model_name,
-                train_features,
-                train_labels,
-                test_features,
-            )
-            all_probabilities[model_name][fold_test_indices] = prediction.probabilities
-            convergence_warnings[model_name] += prediction.convergence_warnings
-            if prediction.used_single_class_fallback:
-                single_class_folds[model_name].append(fold.index)
-
-        fold_diagnostics.append(
-            {
-                "fold": fold.index,
-                "test_start": fold.test_start.isoformat(),
-                "test_end_exclusive": fold.test_end_exclusive.isoformat(),
-                "training_rows": len(train_rows),
-                "training_positives": train_positive_count,
-                "test_rows": len(fold_test_rows),
-                "test_positives": sum(row.y for row in fold_test_rows),
-                "single_class_training": single_class,
-                "single_class_fallback_models": [
-                    name for name in MODEL_NAMES if single_class
-                ],
-            }
-        )
+    fold_predictions = predict_study1_folds(dataset, folds, vol_states)
+    all_probabilities = fold_predictions.probabilities
 
     test_probabilities = {
         name: all_probabilities[name][evaluation_indices]
@@ -427,16 +458,18 @@ def evaluate_study1(
         },
         "model_diagnostics": {
             name: {
-                "single_class_folds": single_class_folds[name],
-                "single_class_fold_count": len(single_class_folds[name]),
-                "convergence_warnings": convergence_warnings[name],
+                "single_class_folds": list(fold_predictions.single_class_folds[name]),
+                "single_class_fold_count": len(
+                    fold_predictions.single_class_folds[name]
+                ),
+                "convergence_warnings": fold_predictions.convergence_warnings[name],
                 "pooled_calibration_convergence_warnings": (
                     pooled_metrics[name].calibration_convergence_warnings
                 ),
             }
             for name in MODEL_NAMES
         },
-        "fold_diagnostics": fold_diagnostics,
+        "fold_diagnostics": list(fold_predictions.diagnostics),
         "chronological_halves": {
             "midpoint": midpoint.isoformat(),
             "first_test_start": first_test_start.isoformat(),
