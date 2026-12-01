@@ -7,6 +7,8 @@ records the proposed study and its fixed evaluation rules.
 
 Study 1 implemented and run on 2026-11-26; Part 2 planned; no live model on the site. Study 1 verdict: **NEGATIVE** — see [ML_RESULTS.md](ML_RESULTS.md).
 
+Post-hoc diagnostics: see [ML_DIAGNOSTICS.md](ML_DIAGNOSTICS.md) (exploratory).
+
 Future work: Evidence-tuple grounding (chain, metric, value, unit, date) for the agent.
 
 These are read-only, historical checks of the currently shipped scenario,

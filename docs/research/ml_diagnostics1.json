@@ -1,0 +1,1405 @@
+{
+  "per_fold": [
+    {
+      "fold": 0,
+      "test_start": "2021-08-14",
+      "test_end_exclusive": "2021-11-12",
+      "training_rows": 2019,
+      "training_positives": 405,
+      "training_positive_rate": 0.20059435364041606,
+      "test_rows": 270,
+      "test_positives": 0,
+      "test_positive_rate": 0.0,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.20089064819396335
+        },
+        "B1": {
+          "mean_predicted_probability": 0.1752136752136752
+        },
+        "B3": {
+          "mean_predicted_probability": 0.22416306172627734
+        },
+        "M1": {
+          "mean_predicted_probability": 0.012063738959754893
+        },
+        "M2": {
+          "mean_predicted_probability": 0.026372925056458246
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "test_start": "2021-11-12",
+      "test_end_exclusive": "2022-02-10",
+      "training_rows": 2289,
+      "training_positives": 405,
+      "training_positive_rate": 0.17693315858453473,
+      "test_rows": 270,
+      "test_positives": 0,
+      "test_positive_rate": 0.0,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.17721518987341775
+        },
+        "B1": {
+          "mean_predicted_probability": 0.15041928721174005
+        },
+        "B3": {
+          "mean_predicted_probability": 0.20042303774712425
+        },
+        "M1": {
+          "mean_predicted_probability": 0.007326770803358172
+        },
+        "M2": {
+          "mean_predicted_probability": 0.002158024353112492
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "test_start": "2022-02-10",
+      "test_end_exclusive": "2022-05-11",
+      "training_rows": 2559,
+      "training_positives": 405,
+      "training_positive_rate": 0.15826494724501758,
+      "test_rows": 270,
+      "test_positives": 0,
+      "test_positive_rate": 0.0,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.15853182350644276
+        },
+        "B1": {
+          "mean_predicted_probability": 0.13177226813590454
+        },
+        "B3": {
+          "mean_predicted_probability": 0.18062322329361863
+        },
+        "M1": {
+          "mean_predicted_probability": 0.003910393936317294
+        },
+        "M2": {
+          "mean_predicted_probability": 0.000930846070129466
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "test_start": "2022-05-11",
+      "test_end_exclusive": "2022-08-09",
+      "training_rows": 2829,
+      "training_positives": 405,
+      "training_positive_rate": 0.14316012725344646,
+      "test_rows": 270,
+      "test_positives": 35,
+      "test_positive_rate": 0.12962962962962962,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.14341222182974214
+        },
+        "B1": {
+          "mean_predicted_probability": 0.1417248268555458
+        },
+        "B3": {
+          "mean_predicted_probability": 0.24772777871805524
+        },
+        "M1": {
+          "mean_predicted_probability": 0.0813766736401953
+        },
+        "M2": {
+          "mean_predicted_probability": 0.01352367623003796
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "test_start": "2022-08-09",
+      "test_end_exclusive": "2022-11-07",
+      "training_rows": 3099,
+      "training_positives": 440,
+      "training_positive_rate": 0.1419812842852533,
+      "test_rows": 360,
+      "test_positives": 55,
+      "test_positive_rate": 0.1527777777777778,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.14221218961625276
+        },
+        "B1": {
+          "mean_predicted_probability": 0.11983624860439156
+        },
+        "B3": {
+          "mean_predicted_probability": 0.11097139554614874
+        },
+        "M1": {
+          "mean_predicted_probability": 0.22539836896946122
+        },
+        "M2": {
+          "mean_predicted_probability": 0.06408062807949401
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "test_start": "2022-11-07",
+      "test_end_exclusive": "2023-02-05",
+      "training_rows": 3429,
+      "training_positives": 440,
+      "training_positive_rate": 0.1283172936716244,
+      "test_rows": 360,
+      "test_positives": 3,
+      "test_positive_rate": 0.008333333333333333,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.12853395511512677
+        },
+        "B1": {
+          "mean_predicted_probability": 0.13576410939702058
+        },
+        "B3": {
+          "mean_predicted_probability": 0.11927122206879355
+        },
+        "M1": {
+          "mean_predicted_probability": 0.11107227226794192
+        },
+        "M2": {
+          "mean_predicted_probability": 0.04235480400913116
+        }
+      }
+    },
+    {
+      "fold": 6,
+      "test_start": "2023-02-05",
+      "test_end_exclusive": "2023-05-06",
+      "training_rows": 3789,
+      "training_positives": 498,
+      "training_positive_rate": 0.13143309580364212,
+      "test_rows": 360,
+      "test_positives": 0,
+      "test_positive_rate": 0.0,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.13162753890793982
+        },
+        "B1": {
+          "mean_predicted_probability": 0.11459589867310013
+        },
+        "B3": {
+          "mean_predicted_probability": 0.1089865226654012
+        },
+        "M1": {
+          "mean_predicted_probability": 0.32232765368091226
+        },
+        "M2": {
+          "mean_predicted_probability": 0.11565264942972052
+        }
+      }
+    },
+    {
+      "fold": 7,
+      "test_start": "2023-05-06",
+      "test_end_exclusive": "2023-08-04",
+      "training_rows": 4149,
+      "training_positives": 498,
+      "training_positive_rate": 0.12002892263195951,
+      "test_rows": 360,
+      "test_positives": 0,
+      "test_positive_rate": 0.0,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.1202119971091303
+        },
+        "B1": {
+          "mean_predicted_probability": 0.10337323177366707
+        },
+        "B3": {
+          "mean_predicted_probability": 0.06032127145725301
+        },
+        "M1": {
+          "mean_predicted_probability": 0.050560505762870696
+        },
+        "M2": {
+          "mean_predicted_probability": 0.06289409984962452
+        }
+      }
+    },
+    {
+      "fold": 8,
+      "test_start": "2023-08-04",
+      "test_end_exclusive": "2023-11-02",
+      "training_rows": 4509,
+      "training_positives": 498,
+      "training_positive_rate": 0.1104457751164338,
+      "test_rows": 360,
+      "test_positives": 0,
+      "test_positive_rate": 0.0,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.11061848814010199
+        },
+        "B1": {
+          "mean_predicted_probability": 0.09415262636273537
+        },
+        "B3": {
+          "mean_predicted_probability": 0.028170609979866028
+        },
+        "M1": {
+          "mean_predicted_probability": 0.02979967604725949
+        },
+        "M2": {
+          "mean_predicted_probability": 0.03914053040698651
+        }
+      }
+    },
+    {
+      "fold": 9,
+      "test_start": "2023-11-02",
+      "test_end_exclusive": "2024-01-31",
+      "training_rows": 4869,
+      "training_positives": 498,
+      "training_positive_rate": 0.10227972889710413,
+      "test_rows": 360,
+      "test_positives": 0,
+      "test_positive_rate": 0.0,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.1024430301786081
+        },
+        "B1": {
+          "mean_predicted_probability": 0.08644222020018198
+        },
+        "B3": {
+          "mean_predicted_probability": 0.061529896777733135
+        },
+        "M1": {
+          "mean_predicted_probability": 0.12221317210060252
+        },
+        "M2": {
+          "mean_predicted_probability": 0.268571225773679
+        }
+      }
+    },
+    {
+      "fold": 10,
+      "test_start": "2024-01-31",
+      "test_end_exclusive": "2024-04-30",
+      "training_rows": 5229,
+      "training_positives": 498,
+      "training_positive_rate": 0.09523809523809523,
+      "test_rows": 360,
+      "test_positives": 0,
+      "test_positive_rate": 0.0,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.09539285031542724
+        },
+        "B1": {
+          "mean_predicted_probability": 0.07989907485281748
+        },
+        "B3": {
+          "mean_predicted_probability": 0.09653451859172225
+        },
+        "M1": {
+          "mean_predicted_probability": 0.19408491077150158
+        },
+        "M2": {
+          "mean_predicted_probability": 0.1978732831981963
+        }
+      }
+    },
+    {
+      "fold": 11,
+      "test_start": "2024-04-30",
+      "test_end_exclusive": "2024-07-29",
+      "training_rows": 5589,
+      "training_positives": 498,
+      "training_positive_rate": 0.08910359634997315,
+      "test_rows": 360,
+      "test_positives": 0,
+      "test_positive_rate": 0.0,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.08925058129136111
+        },
+        "B1": {
+          "mean_predicted_probability": 0.07427677873338544
+        },
+        "B3": {
+          "mean_predicted_probability": 0.07898133010133741
+        },
+        "M1": {
+          "mean_predicted_probability": 0.05593804887495721
+        },
+        "M2": {
+          "mean_predicted_probability": 0.03690309903582474
+        }
+      }
+    },
+    {
+      "fold": 12,
+      "test_start": "2024-07-29",
+      "test_end_exclusive": "2024-10-27",
+      "training_rows": 5949,
+      "training_positives": 498,
+      "training_positive_rate": 0.08371154815935451,
+      "test_rows": 360,
+      "test_positives": 0,
+      "test_positive_rate": 0.0,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.08385145353722066
+        },
+        "B1": {
+          "mean_predicted_probability": 0.0693937180423667
+        },
+        "B3": {
+          "mean_predicted_probability": 0.07775428599593254
+        },
+        "M1": {
+          "mean_predicted_probability": 0.01651418478796201
+        },
+        "M2": {
+          "mean_predicted_probability": 0.012003902676604089
+        }
+      }
+    },
+    {
+      "fold": 13,
+      "test_start": "2024-10-27",
+      "test_end_exclusive": "2025-01-25",
+      "training_rows": 6309,
+      "training_positives": 498,
+      "training_positive_rate": 0.07893485496909178,
+      "test_rows": 360,
+      "test_positives": 0,
+      "test_positive_rate": 0.0,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.07906829345587071
+        },
+        "B1": {
+          "mean_predicted_probability": 0.06511309115832763
+        },
+        "B3": {
+          "mean_predicted_probability": 0.07470751763266356
+        },
+        "M1": {
+          "mean_predicted_probability": 0.03689996897133329
+        },
+        "M2": {
+          "mean_predicted_probability": 0.04327870705047902
+        }
+      }
+    },
+    {
+      "fold": 14,
+      "test_start": "2025-01-25",
+      "test_end_exclusive": "2025-04-25",
+      "training_rows": 6669,
+      "training_positives": 498,
+      "training_positive_rate": 0.07467386414754835,
+      "test_rows": 360,
+      "test_positives": 12,
+      "test_positive_rate": 0.03333333333333333,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.07480137910358266
+        },
+        "B1": {
+          "mean_predicted_probability": 0.06767130481151702
+        },
+        "B3": {
+          "mean_predicted_probability": 0.10780073974281268
+        },
+        "M1": {
+          "mean_predicted_probability": 0.031387749601928916
+        },
+        "M2": {
+          "mean_predicted_probability": 0.03159858705991874
+        }
+      }
+    },
+    {
+      "fold": 15,
+      "test_start": "2025-04-25",
+      "test_end_exclusive": "2025-07-24",
+      "training_rows": 7029,
+      "training_positives": 510,
+      "training_positive_rate": 0.07255655142979087,
+      "test_rows": 360,
+      "test_positives": 0,
+      "test_positive_rate": 0.0,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.07267813966718817
+        },
+        "B1": {
+          "mean_predicted_probability": 0.05990220048899753
+        },
+        "B3": {
+          "mean_predicted_probability": 0.068875958055228
+        },
+        "M1": {
+          "mean_predicted_probability": 0.008944676268188142
+        },
+        "M2": {
+          "mean_predicted_probability": 0.01600316875782605
+        }
+      }
+    },
+    {
+      "fold": 16,
+      "test_start": "2025-07-24",
+      "test_end_exclusive": "2025-10-22",
+      "training_rows": 7389,
+      "training_positives": 510,
+      "training_positive_rate": 0.06902151847340642,
+      "test_rows": 360,
+      "test_positives": 0,
+      "test_positive_rate": 0.0,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.06913814098227576
+        },
+        "B1": {
+          "mean_predicted_probability": 0.05677867902665123
+        },
+        "B3": {
+          "mean_predicted_probability": 0.0547107488739047
+        },
+        "M1": {
+          "mean_predicted_probability": 0.05900345496852114
+        },
+        "M2": {
+          "mean_predicted_probability": 0.04340174639626042
+        }
+      }
+    },
+    {
+      "fold": 17,
+      "test_start": "2025-10-22",
+      "test_end_exclusive": "2026-01-20",
+      "training_rows": 7749,
+      "training_positives": 510,
+      "training_positive_rate": 0.06581494386372436,
+      "test_rows": 360,
+      "test_positives": 12,
+      "test_positive_rate": 0.03333333333333333,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.06592697716423689
+        },
+        "B1": {
+          "mean_predicted_probability": 0.05396475770925112
+        },
+        "B3": {
+          "mean_predicted_probability": 0.06607773752571232
+        },
+        "M1": {
+          "mean_predicted_probability": 0.031194287315560502
+        },
+        "M2": {
+          "mean_predicted_probability": 0.03105566975013857
+        }
+      }
+    },
+    {
+      "fold": 18,
+      "test_start": "2026-01-20",
+      "test_end_exclusive": "2026-04-20",
+      "training_rows": 8109,
+      "training_positives": 510,
+      "training_positive_rate": 0.06289308176100629,
+      "test_rows": 360,
+      "test_positives": 21,
+      "test_positive_rate": 0.058333333333333334,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.0630008630255209
+        },
+        "B1": {
+          "mean_predicted_probability": 0.06919828032024583
+        },
+        "B3": {
+          "mean_predicted_probability": 0.09969910430549206
+        },
+        "M1": {
+          "mean_predicted_probability": 0.011024890669735969
+        },
+        "M2": {
+          "mean_predicted_probability": 0.04827677498711803
+        }
+      }
+    },
+    {
+      "fold": 19,
+      "test_start": "2026-04-20",
+      "test_end_exclusive": "2026-07-19",
+      "training_rows": 8469,
+      "training_positives": 543,
+      "training_positive_rate": 0.06411618845200141,
+      "test_rows": 360,
+      "test_positives": 0,
+      "test_positive_rate": 0.0,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.06421910046039428
+        },
+        "B1": {
+          "mean_predicted_probability": 0.05345239592504088
+        },
+        "B3": {
+          "mean_predicted_probability": 0.035770681558891786
+        },
+        "M1": {
+          "mean_predicted_probability": 0.02912900502511902
+        },
+        "M2": {
+          "mean_predicted_probability": 0.08990574764237205
+        }
+      }
+    },
+    {
+      "fold": 20,
+      "test_start": "2026-07-19",
+      "test_end_exclusive": "2026-10-17",
+      "training_rows": 8829,
+      "training_positives": 543,
+      "training_positive_rate": 0.061501868841318384,
+      "test_rows": 360,
+      "test_positives": 0,
+      "test_positive_rate": 0.0,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.061601177669573084
+        },
+        "B1": {
+          "mean_predicted_probability": 0.051137047286728424
+        },
+        "B3": {
+          "mean_predicted_probability": 0.030276256900536595
+        },
+        "M1": {
+          "mean_predicted_probability": 0.09667767011736805
+        },
+        "M2": {
+          "mean_predicted_probability": 0.0665366653376956
+        }
+      }
+    },
+    {
+      "fold": 21,
+      "test_start": "2026-10-17",
+      "test_end_exclusive": "2026-10-21",
+      "training_rows": 9189,
+      "training_positives": 543,
+      "training_positive_rate": 0.059092393078681034,
+      "test_rows": 16,
+      "test_positives": 0,
+      "test_positive_rate": 0.0,
+      "mean_predicted_probability": {
+        "B0": {
+          "mean_predicted_probability": 0.05918833641605919
+        },
+        "B1": {
+          "mean_predicted_probability": 0.04901395456118095
+        },
+        "B3": {
+          "mean_predicted_probability": 0.018400093255585233
+        },
+        "M1": {
+          "mean_predicted_probability": 0.06762212795214478
+        },
+        "M2": {
+          "mean_predicted_probability": 0.08755770733560138
+        }
+      }
+    }
+  ],
+  "within_fold_auc": {
+    "B1": {
+      "per_fold": [
+        {
+          "fold": 0,
+          "rows": 270,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 1,
+          "rows": 270,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 2,
+          "rows": 270,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 3,
+          "rows": 270,
+          "positives": 35,
+          "auc": 0.4276595744680851
+        },
+        {
+          "fold": 4,
+          "rows": 360,
+          "positives": 55,
+          "auc": 0.5
+        },
+        {
+          "fold": 5,
+          "rows": 360,
+          "positives": 3,
+          "auc": 0.41876750700280113
+        },
+        {
+          "fold": 6,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 7,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 8,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 9,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 10,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 11,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 12,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 13,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 14,
+          "rows": 360,
+          "positives": 12,
+          "auc": 0.4827586206896552
+        },
+        {
+          "fold": 15,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 16,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 17,
+          "rows": 360,
+          "positives": 12,
+          "auc": 0.5
+        },
+        {
+          "fold": 18,
+          "rows": 360,
+          "positives": 21,
+          "auc": 0.45132743362831856
+        },
+        {
+          "fold": 19,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 20,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 21,
+          "rows": 16,
+          "positives": 0,
+          "auc": null
+        }
+      ],
+      "defined_fold_count": 6,
+      "mean": 0.46341885596481003,
+      "median": 0.4670430271589869,
+      "fraction_below_0_5": 0.6666666666666666
+    },
+    "B3": {
+      "per_fold": [
+        {
+          "fold": 0,
+          "rows": 270,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 1,
+          "rows": 270,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 2,
+          "rows": 270,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 3,
+          "rows": 270,
+          "positives": 35,
+          "auc": 0.5754407294832826
+        },
+        {
+          "fold": 4,
+          "rows": 360,
+          "positives": 55,
+          "auc": 0.27380029806259315
+        },
+        {
+          "fold": 5,
+          "rows": 360,
+          "positives": 3,
+          "auc": 0.5340802987861811
+        },
+        {
+          "fold": 6,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 7,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 8,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 9,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 10,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 11,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 12,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 13,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 14,
+          "rows": 360,
+          "positives": 12,
+          "auc": 0.02059386973180078
+        },
+        {
+          "fold": 15,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 16,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 17,
+          "rows": 360,
+          "positives": 12,
+          "auc": 0.3283045977011494
+        },
+        {
+          "fold": 18,
+          "rows": 360,
+          "positives": 21,
+          "auc": 0.48981598539120663
+        },
+        {
+          "fold": 19,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 20,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 21,
+          "rows": 16,
+          "positives": 0,
+          "auc": null
+        }
+      ],
+      "defined_fold_count": 6,
+      "mean": 0.37033929652603564,
+      "median": 0.409060291546178,
+      "fraction_below_0_5": 0.6666666666666666
+    },
+    "M1": {
+      "per_fold": [
+        {
+          "fold": 0,
+          "rows": 270,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 1,
+          "rows": 270,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 2,
+          "rows": 270,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 3,
+          "rows": 270,
+          "positives": 35,
+          "auc": 0.7964741641337386
+        },
+        {
+          "fold": 4,
+          "rows": 360,
+          "positives": 55,
+          "auc": 0.1797913561847988
+        },
+        {
+          "fold": 5,
+          "rows": 360,
+          "positives": 3,
+          "auc": 0.6937441643323996
+        },
+        {
+          "fold": 6,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 7,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 8,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 9,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 10,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 11,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 12,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 13,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 14,
+          "rows": 360,
+          "positives": 12,
+          "auc": 0.5390325670498084
+        },
+        {
+          "fold": 15,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 16,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 17,
+          "rows": 360,
+          "positives": 12,
+          "auc": 0.06992337164750956
+        },
+        {
+          "fold": 18,
+          "rows": 360,
+          "positives": 21,
+          "auc": 0.3164770332911926
+        },
+        {
+          "fold": 19,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 20,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 21,
+          "rows": 16,
+          "positives": 0,
+          "auc": null
+        }
+      ],
+      "defined_fold_count": 6,
+      "mean": 0.43257377610657466,
+      "median": 0.4277548001705005,
+      "fraction_below_0_5": 0.5
+    },
+    "M2": {
+      "per_fold": [
+        {
+          "fold": 0,
+          "rows": 270,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 1,
+          "rows": 270,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 2,
+          "rows": 270,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 3,
+          "rows": 270,
+          "positives": 35,
+          "auc": 0.6716109422492401
+        },
+        {
+          "fold": 4,
+          "rows": 360,
+          "positives": 55,
+          "auc": 0.13800298062593147
+        },
+        {
+          "fold": 5,
+          "rows": 360,
+          "positives": 3,
+          "auc": 0.6853408029878618
+        },
+        {
+          "fold": 6,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 7,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 8,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 9,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 10,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 11,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 12,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 13,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 14,
+          "rows": 360,
+          "positives": 12,
+          "auc": 0.8809865900383141
+        },
+        {
+          "fold": 15,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 16,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 17,
+          "rows": 360,
+          "positives": 12,
+          "auc": 0.05603448275862066
+        },
+        {
+          "fold": 18,
+          "rows": 360,
+          "positives": 21,
+          "auc": 0.05106054221098468
+        },
+        {
+          "fold": 19,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 20,
+          "rows": 360,
+          "positives": 0,
+          "auc": null
+        },
+        {
+          "fold": 21,
+          "rows": 16,
+          "positives": 0,
+          "auc": null
+        }
+      ],
+      "defined_fold_count": 6,
+      "mean": 0.41383939014515875,
+      "median": 0.40480696143758577,
+      "fraction_below_0_5": 0.5
+    }
+  },
+  "pooled_rank_percentile_auc": {
+    "B1": 0.3180015848249935,
+    "B3": 0.38255607291014004,
+    "M1": 0.400507696843864,
+    "M2": 0.3472839908104721
+  },
+  "period_rates": {
+    "chronological_halves": {
+      "first": {
+        "rows": 3428,
+        "positives": 93,
+        "realized_positive_rate": 0.027129521586931157,
+        "series": {
+          "B0": {
+            "mean_predicted_probability": 0.13605026722358246
+          },
+          "B1": {
+            "mean_predicted_probability": 0.12026992478963776
+          },
+          "M1": {
+            "mean_predicted_probability": 0.10347687122846191
+          },
+          "M2": {
+            "mean_predicted_probability": 0.07137976718445745
+          }
+        }
+      },
+      "second": {
+        "rows": 3788,
+        "positives": 45,
+        "realized_positive_rate": 0.01187961985216473,
+        "series": {
+          "B0": {
+            "mean_predicted_probability": 0.07334413461602723
+          },
+          "B1": {
+            "mean_predicted_probability": 0.06284230079423647
+          },
+          "M1": {
+            "mean_predicted_probability": 0.050213190071332216
+          },
+          "M2": {
+            "mean_predicted_probability": 0.05378786245233996
+          }
+        }
+      }
+    },
+    "calendar_years": {
+      "2021": {
+        "rows": 420,
+        "positives": 0,
+        "realized_positive_rate": 0.0,
+        "series": {
+          "B0": {
+            "mean_predicted_probability": 0.19243512736519708
+          },
+          "B1": {
+            "mean_predicted_probability": 0.1663585366415555
+          },
+          "M1": {
+            "mean_predicted_probability": 0.011653936035056123
+          },
+          "M2": {
+            "mean_predicted_probability": 0.017824590722428847
+          }
+        }
+      },
+      "2022": {
+        "rows": 1240,
+        "positives": 93,
+        "realized_positive_rate": 0.075,
+        "series": {
+          "B0": {
+            "mean_predicted_probability": 0.14698755920383788
+          },
+          "B1": {
+            "mean_predicted_probability": 0.13625305729358073
+          },
+          "M1": {
+            "mean_predicted_probability": 0.11327102224919276
+          },
+          "M2": {
+            "mean_predicted_probability": 0.03161295242953301
+          }
+        }
+      },
+      "2023": {
+        "rows": 1460,
+        "positives": 0,
+        "realized_positive_rate": 0.0,
+        "series": {
+          "B0": {
+            "mean_predicted_probability": 0.11853833538052443
+          },
+          "B1": {
+            "mean_predicted_probability": 0.10141563921166662
+          },
+          "M1": {
+            "mean_predicted_probability": 0.11914322911270107
+          },
+          "M2": {
+            "mean_predicted_probability": 0.09233441232553309
+          }
+        }
+      },
+      "2024": {
+        "rows": 1464,
+        "positives": 0,
+        "realized_positive_rate": 0.0,
+        "series": {
+          "B0": {
+            "mean_predicted_probability": 0.08867851895193038
+          },
+          "B1": {
+            "mean_predicted_probability": 0.07380325701919768
+          },
+          "M1": {
+            "mean_predicted_probability": 0.08531153281999125
+          },
+          "M2": {
+            "mean_predicted_probability": 0.09819303465639463
+          }
+        }
+      },
+      "2025": {
+        "rows": 1460,
+        "positives": 12,
+        "realized_positive_rate": 0.00821917808219178,
+        "series": {
+          "B0": {
+            "mean_predicted_probability": 0.07143573643664632
+          },
+          "B1": {
+            "mean_predicted_probability": 0.06023536595781263
+          },
+          "M1": {
+            "mean_predicted_probability": 0.0340144089581988
+          },
+          "M2": {
+            "mean_predicted_probability": 0.03287595155899829
+          }
+        }
+      },
+      "2026": {
+        "rows": 1172,
+        "positives": 33,
+        "realized_positive_rate": 0.028156996587030716,
+        "series": {
+          "B0": {
+            "mean_predicted_probability": 0.06308282804020027
+          },
+          "B1": {
+            "mean_predicted_probability": 0.05755044823413603
+          },
+          "M1": {
+            "mean_predicted_probability": 0.04357450700142512
+          },
+          "M2": {
+            "mean_predicted_probability": 0.06415541105235942
+          }
+        }
+      }
+    }
+  },
+  "training_history_vs_test_union": {
+    "training_rows": 9189,
+    "training_positives": 543,
+    "training_positive_rate": 0.059092393078681034,
+    "test_rows": 7216,
+    "test_positives": 138,
+    "test_positive_rate": 0.019124168514412416
+  },
+  "metadata": {
+    "code_commit_hash": "60788098fccbc087239ec7b70e800bedbd00288c",
+    "dataset_hash": "dc409eef38e6f425cc919bd9c52ad53cf5885bee42ce5a016f32eec64a7c8cbe",
+    "published_study1_code_commit_hash": "1e7a0dde219fcfef1d4b70dc46d306a9e838eb8e",
+    "published_verdict": "NEGATIVE",
+    "diagnostics_date_utc": "2026-12-01"
+  },
+  "brier_reproduction": {
+    "B0": {
+      "published": 0.026683938129719982,
+      "recomputed": 0.026683938129719982,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    "B1": {
+      "published": 0.02528829784019505,
+      "recomputed": 0.02528829784019505,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    "B2": {
+      "published": 0.029048345927496094,
+      "recomputed": 0.029048345927496094,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    "B3": {
+      "published": 0.03269165625041465,
+      "recomputed": 0.03269165625041465,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    "M1": {
+      "published": 0.04535141161429896,
+      "recomputed": 0.04535141161429896,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    "M2": {
+      "published": 0.04211425616420158,
+      "recomputed": 0.04211425616420158,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    "M3": {
+      "published": 0.07030318724212482,
+      "recomputed": 0.07030318724212482,
+      "absolute_difference": 0.0,
+      "passed": true
+    }
+  }
+}
